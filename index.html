@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SOURSOP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">SOURSOP</div>
+                <div class="logo-subtitle">Shipping System</div>
+            </div>
+
+            <nav class="navbar" id="navbar">
+                <button class="menu-btn active" data-menu="dashboard">
+                    📊 <span>Dashboard</span>
+                </button>
+                <button class="menu-btn" data-menu="formulario">
+                    📄 <span>Formulario</span>
+                </button>
+                <button class="menu-btn" data-menu="busqueda">
+                    🔍 <span>Búsqueda PDF</span>
+                </button>
+                <button class="menu-btn" data-menu="asistencia-registro">
+                    👥 <span>Asistencia</span>
+                </button>
+                
+                <div class="dropdown">                
+                    <button id="toggleMenu" class="menu-btn">⚙️ <span>Admin</span></button>
+                    <div id="menu" class="dropdown-menu">
+                        <button class="submenu-btn menu-btn" data-menu="aprobar-vacaciones">✅🌴<span>Aprobar vacaciones</span></button>
+                        <button class="submenu-btn menu-btn" data-menu="asistencia">🕑<span>Asistencia</span></button>
+                        <button class="submenu-btn menu-btn" data-menu="listado-colaboradores">👥<span>Listado de colaboradores</span></button>
+                        <button class="submenu-btn menu-btn" data-menu="listado-salarios">💰<span>Listado de salarios</span></button>
+                        <button class="submenu-btn menu-btn" data-menu="registro-empleados">👤<span>Registro de empleados</span></button>
+                        <button class="submenu-btn menu-btn" data-menu="salarios">💵<span>Salarios</span></button>
+                        <button class="submenu-btn menu-btn" data-menu="tarjetas">🪪<span>Tarjetas</span></button>
+                        <button class="submenu-btn menu-btn" data-menu="vacaciones">🌴<span>Vacaciones</span></button>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="sidebar-bottom">
+                <button class="sidebar-btn">
+                    🚪 <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content" id="content">
+
+                <!-- Dashboard -->
+                <div id="dashboard-content" class="dashboard-content">
+                    <h1>Bienvenido al Dashboard</h1>
+                    <h2>Por Zabdev</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <p>Productos</p>
+                                <p id="total-products">982,744</p>
+                            </div>
+                            <div class="stat-icon">📦</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <p>Viajes</p>
+                                <p id="total-trips">82,347</p>
+                            </div>
+                            <div class="stat-icon">🚚</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>📊 Viajes por Usuario</h3>
+                            <div class="chart-placeholder">
+                                Gráfico de datos
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3>👥 Usuarios Registrados por Mes</h3>
+                            <div class="chart-placeholder">
+                                Gráfico de datos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Formulario -->
+                <div id="formulario-content" class="hidden form-container">
+                    <h1>Formulario de Aduanas</h1>
+                    
+                    <div class="form-grid">
+                        <div>
+                            <label for="cargoDate">Fecha de Cargo</label>
+                            <input type="date" id="cargoDate">
+                        </div>
+                        <div>
+                            <label for="departureDate">Fecha de Entrega</label>
+                            <input type="date" id="departureDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Datos del Remitente</h3>
+                        <div class="form-group-content">
+                            <input type="text" placeholder="Nombre" id="shipper-name">
+                            <input type="text" placeholder="Dirección" id="shipper-address">
+                            <input type="tel" placeholder="Teléfono" id="shipper-phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Datos del Destinatario</h3>
+                        <div class="form-group-content">
+                            <input type="text" placeholder="Nombre" id="receiver-name">
+                            <input type="text" placeholder="Dirección" id="receiver-address">
+                            <input type="tel" placeholder="Teléfono" id="receiver-phone">
+                        </div>
+                    </div>
+
+                    <div class="form-full">
+                        <label for="products">Descripción de Productos</label>
+                        <textarea placeholder="Ingrese los detalles de los productos..." id="products"></textarea>
+                    </div>
+
+                    <div class="form-full">
+                        <label for="reception">Recepción</label>
+                        <input type="text" placeholder="Información de recepción" id="reception">
+                    </div>
+
+                    <div class="form-full">
+                        <label for="observations">Observaciones</label>
+                        <textarea placeholder="Agregue observaciones adicionales..." id="observations"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <input type="text" placeholder="Operador" id="operator">
+                        <input type="text" placeholder="Sucursal" id="branch">
+                    </div>
+
+                    <button onclick="submitForm()" class="submit-btn">
+                        Generar PDF
+                    </button>
+                </div>
+
+                <!-- Búsqueda PDF -->
+                <div id="busqueda-content" class="hidden search-container">
+                    <h1>Búsqueda de PDF</h1>
+                    <div class="search-card">
+                        <label for="search-date">Ingrese fecha</label>
+                        <div class="search-input-group">
+                            <input type="date" id="search-date">
+                            <button onclick="searchPDF()" class="search-btn">
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asistencia Registro -->
+                <div id="asistencia-registro-content" class="hidden attendance-container">
+                    <h1>Registro de Asistencia</h1>
+                    <div class="attendance-card">
+                        <label for="employee-select">Seleccionar Empleado</label>
+                        <select id="employee-select" style="margin-bottom: 20px;">
+                            <option value="">-- Seleccione --</option>
+                        </select>
+                        <div style="display: flex; gap: 12px;">
+                            <button onclick="registerAttendance('entrada')" class="attendance-btn" style="background: linear-gradient(to right, #10b981, #059669);">
+                                ✅ Registrar Entrada
+                            </button>
+                            <button onclick="registerAttendance('salida')" class="attendance-btn" style="background: linear-gradient(to right, #f59e0b, #d97706);">
+                                🚪 Registrar Salida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aprobación de vacaciones -->
+                <div id="aprobar-vacaciones-content" class="hidden">
+                    <h1>Aprobación de Vacaciones</h1>
+                    <div class="vacation-filter" style="margin-bottom: 20px;">
+                        <select id="vacation-filter" onchange="filterVacations()" style="padding: 8px 16px;">
+                            <option value="todos">Todas las solicitudes</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="aprobado">Aprobadas</option>
+                            <option value="rechazado">Rechazadas</option>
+                        </select>
+                    </div>
+                    <div id="vacation-requests-list" class="table-container"></div>
+                </div>
+
+                <!-- Asistencia Admin -->
+                <div id="asistencia-content" class="hidden">
+                    <h1>Reporte de Asistencia</h1>
+                    <div style="margin-bottom: 20px;">
+                        <label for="date-filter">Filtrar por fecha:</label>
+                        <input type="date" id="date-filter" onchange="filterAttendance()">
+                    </div>
+                    <div id="attendance-list" class="table-container"></div>
+                    <div id="attendance-stats" style="margin-top: 20px;"></div>
+                </div>
+
+                <!-- Listado de colaboradores -->
+                <div id="listado-colaboradores-content" class="hidden">
+                    <h1>Listado de Colaboradores</h1>
+                    <div class="controls" style="margin-bottom: 20px;">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Buscar por nombre, puesto o depto" onkeyup="searchEmployees()">                            
+                        </div>
+                    </div>
+                    <div id="employees-list" class="table-container"></div>
+                </div>
+
+                <!-- Listado de salarios -->
+                <div id="listado-salarios-content" class="hidden">
+                    <h1>Listado de Salarios</h1>
+                    <div id="salaries-list" class="table-container"></div>
+                </div>
+
+                <!-- Registro de empleados -->
+                <div id="registro-empleados-content" class="hidden form-container">
+                    <h1>Registro de Empleados</h1>
+                    
+                    <div class="form-group">
+                        <h3>Información Personal</h3>
+                        <div class="form-group-content">
+                            <input type="text" placeholder="Nombre completo" id="emp-nombre">
+                            <input type="text" placeholder="Puesto" id="emp-puesto">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="emp-departamento">Departamento</label>
+                            <input type="text" placeholder="Departamento" id="emp-departamento">
+                        </div>
+                        <div>
+                            <label for="emp-salario">Salario</label>
+                            <input type="number" placeholder="Salario" id="emp-salario">
+                        </div>
+                    </div>
+
+                    <div class="form-full">
+                        <label for="emp-fecha">Fecha de Ingreso</label>
+                        <input type="date" id="emp-fecha">
+                    </div>
+
+                    <button onclick="registerEmployee()" class="submit-btn">
+                        Registrar Empleado
+                    </button>
+                </div>
+
+                <!-- Salarios -->
+                <div id="salarios-content" class="hidden">
+                    <h1>Gestión de Salarios</h1>
+                    <div style="margin-bottom: 20px;">
+                        <button onclick="calculatePayroll()" class="submit-btn" style="width: auto; padding: 12px 24px;">
+                            💵 Calcular Nómina
+                        </button>
+                    </div>
+                    <div id="salary-management" class="table-container"></div>
+                    <div id="payroll-result" style="margin-top: 20px;"></div>
+                </div>
+
+                <!-- Tarjetas -->
+                <div id="tarjetas-content" class="hidden">
+                    <h1>Gestión de Tarjetas</h1>
+                    <div id="cards-list" class="table-container"></div>
+                </div>
+
+                <!-- Vacaciones -->
+                <div id="vacaciones-content" class="hidden">
+                    <h1>Solicitud de Vacaciones</h1>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <h3>Nueva Solicitud</h3>
+                            <div class="form-group-content">
+                                <label for="vac-employee">Empleado</label>
+                                <select id="vac-employee"></select>
+                                
+                                <label for="vac-start">Fecha de Inicio</label>
+                                <input type="date" id="vac-start">
+                                
+                                <label for="vac-end">Fecha de Fin</label>
+                                <input type="date" id="vac-end">
+                                
+                                <label for="vac-reason">Motivo</label>
+                                <textarea id="vac-reason" placeholder="Motivo de las vacaciones"></textarea>
+                            </div>
+                        </div>
+                        <button onclick="requestVacation()" class="submit-btn">
+                            Enviar Solicitud
+                        </button>
+                    </div>
+                    
+                    <h2 style="margin-top: 40px;">Mis Solicitudes</h2>
+                    <div id="my-vacations" class="table-container"></div>
+                    
+                    <h2 style="margin-top: 40px;">Calendario de Vacaciones</h2>
+                    <div id="vacation-calendar" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentEmployeeId = 1; // Simular usuario actual
+        let employees = [];
+        let vacationRequests = [];
+        let attendanceRecords = [];
+
+        // Toggle dropdown menu
+        const btn = document.getElementById('toggleMenu');
+        const menu = document.getElementById('menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('show');
+        });
+
+        // Cambiar entre menús
+        document.querySelectorAll('.menu-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const menu = this.dataset.menu;
+                
+                document.querySelectorAll('[id$="-content"]').forEach(el => {
+                    el.classList.add('hidden');
+                });
+                
+                document.getElementById(menu + '-content').classList.remove('hidden');
+                
+                document.querySelectorAll('.menu-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                
+                // Cargar datos según el menú
+                loadMenuData(menu);
+            });
+        });
+
+        // Cargar datos según el menú activo
+        async function loadMenuData(menu) {
+            switch(menu) {
+                case 'aprobar-vacaciones':
+                    await loadVacationRequests();
+                    break;
+                case 'asistencia':
+                    await loadAttendance();
+                    break;
+                case 'listado-colaboradores':
+                    await loadEmployees();
+                    break;
+                case 'listado-salarios':
+                    await loadSalaries();
+                    break;
+                case 'salarios':
+                    await loadSalaryManagement();
+                    break;
+                case 'tarjetas':
+                    await loadCards();
+                    break;
+                case 'vacaciones':
+                    await loadVacationForm();
+                    break;
+                case 'asistencia-registro':
+                    await loadEmployeeSelect();
+                    break;
+            }
+        }
+
+        // FORMULARIO 
+        async function submitForm() {
+            const formData = {
+                cargoDate: document.getElementById('cargoDate').value,
+                departureDate: document.getElementById('departureDate').value,
+                shipper: {
+                    name: document.getElementById('shipper-name').value,
+                    address: document.getElementById('shipper-address').value,
+                    phone: document.getElementById('shipper-phone').value
+                },
+                receiver: {
+                    name: document.getElementById('receiver-name').value,
+                    address: document.getElementById('receiver-address').value,
+                    phone: document.getElementById('receiver-phone').value
+                },
+                products: document.getElementById('products').value,
+                reception: document.getElementById('reception').value,
+                observations: document.getElementById('observations').value,
+                operator: document.getElementById('operator').value,
+                branch: document.getElementById('branch').value
+            };
+
+            try {
+                const response = await fetch('/api/shipments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+                } else {
+                    alert('❌ Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al enviar el formulario');
+            }
+        }
+
+        async function searchPDF() {
+            const date = document.getElementById('search-date').value;
+            if (!date) {
+                alert('Por favor ingrese una fecha');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/search-pdf', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date })
+                });
+
+                const result = await response.json();
+                alert('📄 ' + result.message + '\nResultados encontrados: ' + result.data.found);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error en la búsqueda');
+            }
+        }
+
+        // ASISTENCIA 
+        async function loadEmployeeSelect() {
+            try {
+                const response = await fetch('/api/employees');
+                const result = await response.json();
+                employees = result.data;
+                
+                const select = document.getElementById('employee-select');
+                select.innerHTML = '<option value="">-- Seleccione --</option>';
+                employees.forEach(emp => {
+                    select.innerHTML += `<option value="${emp.id}">${emp.nombre} - ${emp.puesto}</option>`;
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function registerAttendance(tipo) {
+            const empleadoId = parseInt(document.getElementById('employee-select').value);
+            if (!empleadoId) {
+                alert('Por favor seleccione un empleado');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/attendance', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ empleadoId, tipo })
+                });
+
+                const result = await response.json();
+                alert('✅ ' + result.message);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al registrar asistencia');
+            }
+        }
+
+        async function loadAttendance() {
+            try {
+                const response = await fetch('/api/attendance');
+                const result = await response.json();
+                attendanceRecords = result.data;
+                displayAttendance(attendanceRecords);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayAttendance(records) {
+            const container = document.getElementById('attendance-list');
+            if (records.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No hay registros de asistencia</p>';
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">Empleado</th>
+                            <th style="padding: 12px; text-align: left;">Fecha</th>
+                            <th style="padding: 12px; text-align: left;">Entrada</th>
+                            <th style="padding: 12px; text-align: left;">Salida</th>
+                            <th style="padding: 12px; text-align: left;">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            records.forEach(record => {
+                const estadoColor = record.estado === 'presente' ? '#10b981' : 
+                                   record.estado === 'retardo' ? '#f59e0b' : '#ef4444';
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${record.empleadoNombre}</td>
+                        <td style="padding: 12px;">${record.fecha}</td>
+                        <td style="padding: 12px;">${record.horaEntrada || '-'}</td>
+                        <td style="padding: 12px;">${record.horaSalida || '-'}</td>
+                        <td style="padding: 12px;">
+                            <span style="background: ${estadoColor}; padding: 4px 12px; border-radius: 12px; font-size: 12px;">
+                                ${record.estado.toUpperCase()}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+
+            // Mostrar estadísticas
+            const presentes = records.filter(r => r.estado === 'presente').length;
+            const retardos = records.filter(r => r.estado === 'retardo').length;
+            const faltas = records.filter(r => r.estado === 'falta').length;
+
+            document.getElementById('attendance-stats').innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                    <div style="background: rgba(16, 185, 129, 0.2); padding: 16px; border-radius: 8px; border: 1px solid #10b981;">
+                        <p style="font-size: 24px; font-weight: bold;">${presentes}</p>
+                        <p style="color: #94a3b8;">Presentes</p>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.2); padding: 16px; border-radius: 8px; border: 1px solid #f59e0b;">
+                        <p style="font-size: 24px; font-weight: bold;">${retardos}</p>
+                        <p style="color: #94a3b8;">Retardos</p>
+                    </div>
+                    <div style="background: rgba(239, 68, 68, 0.2); padding: 16px; border-radius: 8px; border: 1px solid #ef4444;">
+                        <p style="font-size: 24px; font-weight: bold;">${faltas}</p>
+                        <p style="color: #94a3b8;">Faltas</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterAttendance() {
+            const date = document.getElementById('date-filter').value;
+            if (!date) {
+                displayAttendance(attendanceRecords);
+            } else {
+                const filtered = attendanceRecords.filter(r => r.fecha === date);
+                displayAttendance(filtered);
+            }
+        }
+
+        // EMPLEADOS 
+        async function loadEmployees() {
+            try {
+                const response = await fetch('/api/employees');
+                const result = await response.json();
+                employees = result.data;
+                displayEmployees(employees);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayEmployees(emps) {
+            const container = document.getElementById('employees-list');
+            if (emps.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No hay empleados registrados</p>';
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">ID</th>
+                            <th style="padding: 12px; text-align: left;">Nombre</th>
+                            <th style="padding: 12px; text-align: left;">Puesto</th>
+                            <th style="padding: 12px; text-align: left;">Departamento</th>
+                            <th style="padding: 12px; text-align: left;">Salario</th>
+                            <th style="padding: 12px; text-align: left;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            emps.forEach(emp => {
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${emp.id}</td>
+                        <td style="padding: 12px;">${emp.nombre}</td>
+                        <td style="padding: 12px;">${emp.puesto}</td>
+                        <td style="padding: 12px;">${emp.departamento}</td>
+                        <td style="padding: 12px;">$${emp.salario.toLocaleString()}</td>
+                        <td style="padding: 12px;">
+                            <button onclick="deleteEmployee(${emp.id})" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                                Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function searchEmployees() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = employees.filter(e => 
+                e.nombre.toLowerCase().includes(query) ||
+                e.puesto.toLowerCase().includes(query) ||
+                e.departamento.toLowerCase().includes(query)
+            );
+            displayEmployees(filtered);
+        }
+
+        async function deleteEmployee(id) {
+            if (!confirm('¿Está seguro de eliminar este empleado?')) return;
+
+            try {
+                const response = await fetch(`/api/employees/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ Empleado eliminado');
+                    await loadEmployees();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al eliminar empleado');
+            }
+        }
+
+        async function registerEmployee() {
+            const empData = {
+                nombre: document.getElementById('emp-nombre').value,
+                puesto: document.getElementById('emp-puesto').value,
+                departamento: document.getElementById('emp-departamento').value,
+                salario: parseFloat(document.getElementById('emp-salario').value),
+                fechaIngreso: document.getElementById('emp-fecha').value
+            };
+
+            if (!empData.nombre || !empData.puesto || !empData.departamento || !empData.salario || !empData.fechaIngreso) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/employees', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(empData)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    document.querySelectorAll('#registro-empleados-content input, #registro-empleados-content textarea').forEach(el => el.value = '');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al registrar empleado');
+            }
+        }
+
+// SALARIOS 
+        async function loadSalaries() {
+            try {
+                const response = await fetch('/api/salaries');
+                const result = await response.json();
+                displaySalaries(result.data);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displaySalaries(salaries) {
+            const container = document.getElementById('salaries-list');
+            if (salaries.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No hay salarios registrados</p>';
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">ID</th>
+                            <th style="padding: 12px; text-align: left;">Nombre</th>
+                            <th style="padding: 12px; text-align: left;">Puesto</th>
+                            <th style="padding: 12px; text-align: left;">Departamento</th>
+                            <th style="padding: 12px; text-align: left;">Salario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            salaries.forEach(sal => {
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${sal.id}</td>
+                        <td style="padding: 12px;">${sal.nombre}</td>
+                        <td style="padding: 12px;">${sal.puesto}</td>
+                        <td style="padding: 12px;">${sal.departamento}</td>
+                        <td style="padding: 12px; font-weight: bold; color: #10b981;">$${sal.salario.toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        async function loadSalaryManagement() {
+            try {
+                const response = await fetch('/api/employees');
+                const result = await response.json();
+                displaySalaryManagement(result.data);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displaySalaryManagement(emps) {
+            const container = document.getElementById('salary-management');
+            if (emps.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No hay empleados registrados</p>';
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">Empleado</th>
+                            <th style="padding: 12px; text-align: left;">Puesto</th>
+                            <th style="padding: 12px; text-align: left;">Salario Actual</th>
+                            <th style="padding: 12px; text-align: left;">Nuevo Salario</th>
+                            <th style="padding: 12px; text-align: left;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            emps.forEach(emp => {
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${emp.nombre}</td>
+                        <td style="padding: 12px;">${emp.puesto}</td>
+                        <td style="padding: 12px; color: #10b981;">$${emp.salario.toLocaleString()}</td>
+                        <td style="padding: 12px;">
+                            <input type="number" id="salary-${emp.id}" placeholder="Nuevo salario" 
+                                style="width: 150px; padding: 8px; background: rgba(30, 41, 59, 0.5); border: 1px solid #475569; border-radius: 4px; color: #fff;">
+                        </td>
+                        <td style="padding: 12px;">
+                            <button onclick="updateSalary(${emp.id})" 
+                                style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                                Actualizar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        async function updateSalary(id) {
+            const newSalary = parseFloat(document.getElementById(`salary-${id}`).value);
+            if (!newSalary || newSalary <= 0) {
+                alert('Por favor ingrese un salario válido');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/salaries/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ salario: newSalary, motivo: 'Ajuste de salario' })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    await loadSalaryManagement();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al actualizar salario');
+            }
+        }
+
+        async function calculatePayroll() {
+            try {
+                const response = await fetch('/api/calculate-payroll', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    displayPayroll(result.data);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al calcular nómina');
+            }
+        }
+
+        function displayPayroll(payroll) {
+            const container = document.getElementById('payroll-result');
+            let total = 0;
+            
+            let html = `
+                <h3 style="margin-bottom: 16px;">Resultado de Nómina</h3>
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">Empleado</th>
+                            <th style="padding: 12px; text-align: right;">Salario Bruto</th>
+                            <th style="padding: 12px; text-align: right;">ISR (16%)</th>
+                            <th style="padding: 12px; text-align: right;">IMSS (4.25%)</th>
+                            <th style="padding: 12px; text-align: right;">Deducciones</th>
+                            <th style="padding: 12px; text-align: right;">Salario Neto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            payroll.forEach(p => {
+                total += parseFloat(p.salarioNeto);
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${p.nombre}</td>
+                        <td style="padding: 12px; text-align: right;">$${parseFloat(p.salarioBruto).toLocaleString()}</td>
+                        <td style="padding: 12px; text-align: right; color: #ef4444;">-$${parseFloat(p.isr).toLocaleString()}</td>
+                        <td style="padding: 12px; text-align: right; color: #ef4444;">-$${parseFloat(p.imss).toLocaleString()}</td>
+                        <td style="padding: 12px; text-align: right; color: #ef4444;">-$${parseFloat(p.deducciones).toLocaleString()}</td>
+                        <td style="padding: 12px; text-align: right; font-weight: bold; color: #10b981;">$${parseFloat(p.salarioNeto).toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                    <tfoot style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <td colspan="5" style="padding: 12px; text-align: right; font-weight: bold;">TOTAL A PAGAR:</td>
+                            <td style="padding: 12px; text-align: right; font-weight: bold; color: #10b981; font-size: 18px;">
+                                $${total.toLocaleString()}
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // TARJETAS 
+        async function loadCards() {
+            try {
+                const response = await fetch('/api/cards');
+                const result = await response.json();
+                displayCards(result.data);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayCards(cards) {
+            const container = document.getElementById('cards-list');
+            if (cards.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No hay tarjetas registradas</p>';
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">Empleado</th>
+                            <th style="padding: 12px; text-align: left;">ID Tarjeta</th>
+                            <th style="padding: 12px; text-align: left;">Estado</th>
+                            <th style="padding: 12px; text-align: left;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            cards.forEach(card => {
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${card.empleadoNombre}</td>
+                        <td style="padding: 12px; font-family: monospace;">${card.tarjetaId}</td>
+                        <td style="padding: 12px;">
+                            <span style="background: ${card.tarjetaActiva ? '#10b981' : '#ef4444'}; padding: 4px 12px; border-radius: 12px; font-size: 12px;">
+                                ${card.tarjetaActiva ? '✅ ACTIVA' : '❌ INACTIVA'}
+                            </span>
+                        </td>
+                        <td style="padding: 12px;">
+                            <button onclick="toggleCard(${card.id}, ${!card.tarjetaActiva})" 
+                                style="background: ${card.tarjetaActiva ? '#ef4444' : '#10b981'}; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                                ${card.tarjetaActiva ? 'Desactivar' : 'Activar'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        async function toggleCard(id, newState) {
+            try {
+                const response = await fetch(`/api/cards/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tarjetaActiva: newState })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    await loadCards();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al actualizar tarjeta');
+            }
+        }
+
+        // VACACIONES 
+        async function loadVacationForm() {
+            try {
+                const response = await fetch('/api/employees');
+                const result = await response.json();
+                employees = result.data;
+                
+                const select = document.getElementById('vac-employee');
+                select.innerHTML = '<option value="">-- Seleccione --</option>';
+                employees.forEach(emp => {
+                    select.innerHTML += `<option value="${emp.id}">${emp.nombre} - ${emp.diasVacaciones} días disponibles</option>`;
+                });
+
+                await loadMyVacations();
+                await loadVacationCalendar();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function requestVacation() {
+            const empleadoId = parseInt(document.getElementById('vac-employee').value);
+            const fechaInicio = document.getElementById('vac-start').value;
+            const fechaFin = document.getElementById('vac-end').value;
+            const motivo = document.getElementById('vac-reason').value;
+
+            if (!empleadoId || !fechaInicio || !fechaFin || !motivo) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+
+            const employee = employees.find(e => e.id === empleadoId);
+            const start = new Date(fechaInicio);
+            const end = new Date(fechaFin);
+            const diasSolicitados = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1;
+
+            if (diasSolicitados > employee.diasVacaciones) {
+                alert(`❌ Solo tiene ${employee.diasVacaciones} días disponibles. Está solicitando ${diasSolicitados} días.`);
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/vacations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        empleadoId,
+                        empleadoNombre: employee.nombre,
+                        fechaInicio,
+                        fechaFin,
+                        diasSolicitados,
+                        motivo
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    document.getElementById('vac-start').value = '';
+                    document.getElementById('vac-end').value = '';
+                    document.getElementById('vac-reason').value = '';
+                    await loadMyVacations();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al solicitar vacaciones');
+            }
+        }
+
+        async function loadMyVacations() {
+            try {
+                const response = await fetch('/api/vacations');
+                const result = await response.json();
+                vacationRequests = result.data;
+                
+                const myRequests = vacationRequests.filter(v => v.empleadoId === currentEmployeeId);
+                displayMyVacations(myRequests);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayMyVacations(requests) {
+            const container = document.getElementById('my-vacations');
+            if (requests.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No tiene solicitudes de vacaciones</p>';
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">Fecha Solicitud</th>
+                            <th style="padding: 12px; text-align: left;">Inicio</th>
+                            <th style="padding: 12px; text-align: left;">Fin</th>
+                            <th style="padding: 12px; text-align: left;">Días</th>
+                            <th style="padding: 12px; text-align: left;">Motivo</th>
+                            <th style="padding: 12px; text-align: left;">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            requests.forEach(req => {
+                const estadoColor = req.estado === 'aprobado' ? '#10b981' : 
+                                   req.estado === 'rechazado' ? '#ef4444' : '#f59e0b';
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${req.fechaSolicitud}</td>
+                        <td style="padding: 12px;">${req.fechaInicio}</td>
+                        <td style="padding: 12px;">${req.fechaFin}</td>
+                        <td style="padding: 12px;">${req.diasSolicitados}</td>
+                        <td style="padding: 12px;">${req.motivo}</td>
+                        <td style="padding: 12px;">
+                            <span style="background: ${estadoColor}; padding: 4px 12px; border-radius: 12px; font-size: 12px;">
+                                ${req.estado.toUpperCase()}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        async function loadVacationCalendar() {
+            try {
+                const response = await fetch('/api/vacations');
+                const result = await response.json();
+                const approved = result.data.filter(v => v.estado === 'aprobado');
+                
+                displayVacationCalendar(approved);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayVacationCalendar(vacations) {
+            const container = document.getElementById('vacation-calendar');
+            
+            if (vacations.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No hay vacaciones aprobadas</p>';
+                return;
+            }
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 12px;">';
+            
+            vacations.forEach(vac => {
+                html += `
+                    <div style="background: rgba(30, 41, 59, 0.5); padding: 16px; border-radius: 8px; border-left: 4px solid #10b981;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <p style="font-weight: bold; margin-bottom: 4px;">${vac.empleadoNombre}</p>
+                                <p style="color: #94a3b8; font-size: 14px;">${vac.motivo}</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="color: #22d3ee; font-size: 14px;">${vac.fechaInicio} → ${vac.fechaFin}</p>
+                                <p style="color: #94a3b8; font-size: 12px;">${vac.diasSolicitados} días</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // APROBACIÓN DE VACACIONES 
+        async function loadVacationRequests() {
+            try {
+                const response = await fetch('/api/vacations');
+                const result = await response.json();
+                vacationRequests = result.data;
+                displayVacationRequests(vacationRequests);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayVacationRequests(requests) {
+            const container = document.getElementById('vacation-requests-list');
+            if (requests.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8;">No hay solicitudes de vacaciones</p>';
+                return;
+            }
+
+            let html = `
+                <table style="width: 100%; border-collapse: collapse; background: rgba(30, 41, 59, 0.3); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: rgba(34, 211, 238, 0.2);">
+                        <tr>
+                            <th style="padding: 12px; text-align: left;">Empleado</th>
+                            <th style="padding: 12px; text-align: left;">Fecha Solicitud</th>
+                            <th style="padding: 12px; text-align: left;">Inicio</th>
+                            <th style="padding: 12px; text-align: left;">Fin</th>
+                            <th style="padding: 12px; text-align: left;">Días</th>
+                            <th style="padding: 12px; text-align: left;">Motivo</th>
+                            <th style="padding: 12px; text-align: left;">Estado</th>
+                            <th style="padding: 12px; text-align: left;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            requests.forEach(req => {
+                const estadoColor = req.estado === 'aprobado' ? '#10b981' : 
+                                   req.estado === 'rechazado' ? '#ef4444' : '#f59e0b';
+                html += `
+                    <tr style="border-bottom: 1px solid #334155;">
+                        <td style="padding: 12px;">${req.empleadoNombre}</td>
+                        <td style="padding: 12px;">${req.fechaSolicitud}</td>
+                        <td style="padding: 12px;">${req.fechaInicio}</td>
+                        <td style="padding: 12px;">${req.fechaFin}</td>
+                        <td style="padding: 12px;">${req.diasSolicitados}</td>
+                        <td style="padding: 12px;">${req.motivo}</td>
+                        <td style="padding: 12px;">
+                            <span style="background: ${estadoColor}; padding: 4px 12px; border-radius: 12px; font-size: 12px;">
+                                ${req.estado.toUpperCase()}
+                            </span>
+                        </td>
+                        <td style="padding: 12px;">
+                            ${req.estado === 'pendiente' ? `
+                                <button onclick="approveVacation(${req.id})" 
+                                    style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-right: 4px;">
+                                    ✅ Aprobar
+                                </button>
+                                <button onclick="rejectVacation(${req.id})" 
+                                    style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                                    ❌ Rechazar
+                                </button>
+                            ` : '-'}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        async function approveVacation(id) {
+            try {
+                const response = await fetch(`/api/vacations/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estado: 'aprobado' })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ Vacación aprobada');
+                    await loadVacationRequests();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al aprobar vacación');
+            }
+        }
+
+        async function rejectVacation(id) {
+            try {
+                const response = await fetch(`/api/vacations/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estado: 'rechazado' })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('❌ Vacación rechazada');
+                    await loadVacationRequests();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al rechazar vacación');
+            }
+        }
+
+        function filterVacations() {
+            const filter = document.getElementById('vacation-filter').value;
+            if (filter === 'todos') {
+                displayVacationRequests(vacationRequests);
+            } else {
+                const filtered = vacationRequests.filter(v => v.estado === filter);
+                displayVacationRequests(filtered);
+            }
+        }
+
+        // Cargar empleados 
+        window.addEventListener('load', () => {
+            loadEmployeeSelect();
+        });
+
+    </script>

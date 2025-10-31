@@ -1,0 +1,473 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background: linear-gradient(to bottom right, #0f172a, #0f172a, #1e293b);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #fff;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 256px;
+    background-color: rgba(15, 23, 42, 0.8);
+    border-right: 1px solid #1e293b;
+    overflow-y: auto;
+    position: relative;
+}
+
+.sidebar-header {
+    padding: px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(to right, #22d3ee, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.logo-subtitle {
+    font-size: 12px;
+    color: #22d3ee;
+}
+
+.navbar {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: none;
+    background: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+    color: #fff;
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+.menu-btn.active {
+    background-color: rgba(34, 211, 238, 0.2);
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+}
+
+.sidebar-bottom{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    border-top: 1px solid #1e293b;
+    background: linear-gradient(to top, #0f172a, rgba(15, 23, 42, 0.8));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dropdown-menu{
+    background-color: black;
+    padding: 10px 8px;
+    margin-top: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap:9px;
+    
+
+}
+.submenu-btn{
+    border:none;
+    padding:0 ;
+    text-align: left;
+    cursor:pointer;
+    color:rgb(143, 143, 143);
+    background-color: #1e293b;
+    width: 100%;
+    height: 40px;
+    border-radius: 4px;
+    font-size:15px;
+    align-content: left;
+}
+
+.submenu-btn:hover{
+    color:white;
+    background-color: #3d4a5e;
+    
+}
+
+.sidebar-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-btn:hover {
+    color: #fff;
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.content {
+    padding: 32px;
+    padding-bottom: 80px;
+}
+
+.content > h1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 32px;
+}
+
+.content > h2 {
+    font-size: 28px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 32px;
+}
+
+.hidden {
+    display: none;
+}
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: linear-gradient(to bottom right, #1e293b, #0f172a);
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid #334155;
+    transition: border-color 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-card:hover {
+    border-color: #06b6d4;
+}
+
+.stat-content p:first-child {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.stat-content p:last-child {
+    font-size: 32px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.stat-icon {
+    font-size: 48px;
+    opacity: 0.5;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.chart-card {
+    background: linear-gradient(to bottom right, #1e293b, #0f172a);
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid #334155;
+}
+
+.chart-card h3 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-placeholder {
+    height: 160px;
+    background: linear-gradient(to right, rgba(217, 119, 6, 0.2), rgba(217, 119, 6, 0.2));
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+.form-container {
+    max-width: 896px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    background-color: rgba(30, 41, 59, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid #475569;
+}
+
+.form-group h3 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.form-group-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="tel"],
+textarea,
+select {
+    width: 100%;
+    padding: 8px 16px;
+    background-color: rgba(30, 41, 59, 0.5);
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748b;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+}
+
+textarea {
+    resize: none;
+}
+
+.form-full {
+    margin-bottom: 16px;
+}
+
+.form-full label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-full textarea {
+    height: 80px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #06b6d4, #0891b2);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(to right, #0891b2, #06a5ae);
+    transform: scale(1.02);
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* Buscar PDF */
+.search-container {
+    max-width: 512px;
+}
+
+.search-card {
+    background: linear-gradient(to bottom right, #1e293b, #0f172a);
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid #334155;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 12px;
+}
+
+.search-input-group input {
+    flex: 1;
+}
+
+.search-btn {
+    padding: 8px 24px;
+    background: linear-gradient(to right, #06b6d4, #0891b2);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: linear-gradient(to right, #0891b2, #06a5ae);
+}
+
+/* asistencia */
+.attendance-container {
+    max-width: 512px;
+}
+
+.attendance-card {
+    background: linear-gradient(to bottom right, #1e293b, #0f172a);
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid #334155;
+}
+
+.attendance-card p {
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.attendance-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #10b981, #059669);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.attendance-btn:hover {
+    background: linear-gradient(to right, #059669, #047857);
+    transform: scale(1.02);
+}
+
+.attendance-btn:active {
+    transform: scale(0.98);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(30, 41, 59, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+/*Submenu de admin*/
+.dropdown{
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu{
+    position: absolute;
+    background-color:#1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding-inline: 50px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-15px);
+    transition: all .25s ease;
+}
+
+.dropdown-menu.show{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
